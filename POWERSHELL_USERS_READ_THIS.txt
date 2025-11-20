@@ -1,0 +1,129 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║        POWERSHELL USERS - IMPORTANT!                                  ║
+║        Batch File Syntax Differences                                  ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+
+⚠️  COMMON ERROR IN POWERSHELL
+═══════════════════════════════════════════════════════════════════════
+
+If you see this error:
+  "The term 'setup_windows.bat' is not recognized as the name of a 
+   cmdlet, function, script file, or operable program."
+
+You're using PowerShell! PowerShell requires different syntax for .bat files.
+
+
+✅ SOLUTION: USE .\ PREFIX
+═══════════════════════════════════════════════════════════════════════
+
+In PowerShell, run batch files with .\ prefix:
+
+Instead of:          Use:
+═══════════════     ══════════════════════
+setup_windows.bat    .\setup_windows.bat
+run_speed_test.bat   .\run_speed_test.bat
+run_windows_scheduler.bat   .\run_windows_scheduler.bat
+
+
+📋 QUICK START (POWERSHELL)
+═══════════════════════════════════════════════════════════════════════
+
+1. Open PowerShell as Administrator:
+   - Press Windows Key + X
+   - Click "Windows PowerShell (Admin)"
+
+2. Navigate to your folder:
+   cd C:\NetworkMonitor
+
+3. Run setup:
+   .\setup_windows.bat
+
+4. Test it works:
+   python speed_test.py
+
+5. Start monitoring:
+   .\run_windows_scheduler.bat
+
+
+🔄 ALTERNATIVE: USE CMD INSTEAD
+═══════════════════════════════════════════════════════════════════════
+
+If you prefer, you can use Command Prompt (CMD) where .bat files work
+without the .\ prefix:
+
+1. Press Windows Key
+2. Type: cmd
+3. Right-click "Command Prompt"
+4. Click "Run as administrator"
+5. cd C:\NetworkMonitor
+6. setup_windows.bat (no .\ needed in CMD!)
+
+
+📝 ALL COMMANDS (POWERSHELL)
+═══════════════════════════════════════════════════════════════════════
+
+Setup:
+  .\setup_windows.bat
+
+Manual Test:
+  python speed_test.py
+
+Start 24/7 Monitoring:
+  .\run_windows_scheduler.bat
+
+Stop Monitoring:
+  Press Ctrl+C in the window
+
+
+💡 PYTHON COMMANDS WORK THE SAME
+═══════════════════════════════════════════════════════════════════════
+
+Python commands work identically in both PowerShell and CMD:
+
+  python speed_test.py              ✅ Works in both
+  python speed_monitor_scheduler.py ✅ Works in both
+  python --version                  ✅ Works in both
+  pip install -r requirements.txt   ✅ Works in both
+
+
+🎯 WHY THIS HAPPENS
+═══════════════════════════════════════════════════════════════════════
+
+PowerShell has stricter security and requires .\ to explicitly say:
+  "I want to run THIS file in THIS directory"
+
+CMD doesn't have this requirement and runs .bat files directly.
+
+Both are fine to use! Just remember:
+  • PowerShell → Use .\ prefix for .bat files
+  • CMD → No .\ needed
+
+
+⚠️  COMMON ISSUE: PIP NOT INSTALLED
+═══════════════════════════════════════════════════════════════════════
+
+If you get "pip is not installed" error:
+
+Quick Fix (in PowerShell as Admin):
+  curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+  python get-pip.py
+
+Then verify:
+  pip --version
+
+Alternative - Use Python's built-in pip:
+  python -m pip install -r requirements.txt
+
+
+✅ YOU'RE ALL SET!
+═══════════════════════════════════════════════════════════════════════
+
+Now run:
+  .\setup_windows.bat
+
+And follow the WINDOWS_TRANSFER_GUIDE.txt for the rest!
+
+
+═══════════════════════════════════════════════════════════════════════
+

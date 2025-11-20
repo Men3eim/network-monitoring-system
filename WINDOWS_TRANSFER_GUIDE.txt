@@ -1,0 +1,327 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║        TRANSFER TO WINDOWS - COMPLETE GUIDE                           ║
+║        Network Speed Monitoring System                                ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+📦 WHAT YOU'RE TRANSFERRING
+═══════════════════════════════════════════════════════════════════════
+
+This system monitors your 3 ISP lines every 15 minutes and exports
+results to Google Sheets with:
+  ✅ Speed tests (download/upload/ping)
+  ✅ Stability metrics (jitter/packet loss/latency)
+  ✅ Professional color-coded spreadsheet
+  ✅ NEW entries highlighted in GOLD at the top
+  ✅ 24/7 automated monitoring
+
+
+📋 STEP 1: PREPARE YOUR WINDOWS PC
+═══════════════════════════════════════════════════════════════════════
+
+System Requirements:
+  • Windows 10 or Windows 11
+  • Python 3.8 or newer
+  • Internet connection
+  • Admin rights (for Task Scheduler)
+
+1. Install Python on Windows:
+   - Download from: https://www.python.org/downloads/
+   - ⚠️ IMPORTANT: Check "Add Python to PATH" during installation!
+   - Verify: Open CMD and type: python --version
+
+2. Choose installation location:
+   Recommended: C:\NetworkMonitor\
+   (You can choose any location, we'll adjust paths)
+
+
+📁 STEP 2: TRANSFER FILES TO WINDOWS
+═══════════════════════════════════════════════════════════════════════
+
+Method 1: USB Drive / Cloud Storage
+────────────────────────────────────
+  1. Copy this ENTIRE folder to USB or cloud (Google Drive/Dropbox)
+  2. On Windows PC, paste to: C:\NetworkMonitor\
+  3. Skip to STEP 3
+
+Method 2: Direct Transfer (Same Network)
+────────────────────────────────────────
+  1. Compress this folder on Mac: Right-click → Compress
+  2. Share via network or email
+  3. Extract on Windows PC to: C:\NetworkMonitor\
+
+⚠️  CRITICAL FILES - Must be transferred:
+────────────────────────────────────────────
+  ✅ config.json (contains your router IPs and Google credentials)
+  ✅ requirements.txt
+  ✅ *.py files (all Python scripts)
+  ✅ *.bat files (Windows scripts)
+  ✅ START_HERE_WINDOWS.md
+  ✅ GOOGLE_SHEETS_SETUP.md (for reference)
+
+
+🔧 STEP 3: SETUP ON WINDOWS
+═══════════════════════════════════════════════════════════════════════
+
+1. Open Command Prompt (CMD) as Administrator:
+   - Press Windows Key
+   - Type: cmd
+   - Right-click "Command Prompt"
+   - Click "Run as administrator"
+
+   ⚠️ If you're using PowerShell instead, that's fine!
+   PowerShell users: Use .\ prefix for batch files (see below)
+
+2. Navigate to your folder:
+   cd C:\NetworkMonitor
+
+3. Run the automated setup:
+   
+   If using CMD:
+     setup_windows.bat
+   
+   If using PowerShell:
+     .\setup_windows.bat
+
+   This will:
+   ✓ Install all required Python packages
+   ✓ Verify Google Sheets connection
+   ✓ Test speed monitoring
+   ✓ Create data folders
+
+
+📊 STEP 4: VERIFY GOOGLE SHEETS CONNECTION
+═══════════════════════════════════════════════════════════════════════
+
+Your Google Sheets credentials are already in config.json!
+
+Test the connection:
+  python speed_test.py
+  
+  (This works the same in both CMD and PowerShell)
+
+Expected output:
+  ✓ Testing 3 routers...
+  ✓ Exporting to Google Sheets...
+  ⭐ NEW entries highlighted in GOLD/YELLOW at the top!
+
+Check your spreadsheet:
+  https://docs.google.com/spreadsheets/d/1yqsTBCCga1JeQ3y9djyXbUqIYXk5jCVrSLUNbHcbfNM
+
+
+⏰ STEP 5: SETUP 24/7 AUTOMATED MONITORING (15-MINUTE INTERVALS)
+═══════════════════════════════════════════════════════════════════════
+
+Two Methods:
+
+Method A: Quick Start (Runs in Window)
+───────────────────────────────────────
+  1. Double-click: run_windows_scheduler.bat
+     
+     OR from command line:
+     
+     CMD:        run_windows_scheduler.bat
+     PowerShell: .\run_windows_scheduler.bat
+  
+  2. A window will appear showing tests every 15 minutes
+  3. Keep this window open
+  4. To stop: Close the window or press Ctrl+C
+
+  ⚠️  Window must stay open for monitoring to continue
+
+
+Method B: Background Service (Recommended for 24/7)
+────────────────────────────────────────────────────
+  1. Open Task Scheduler:
+     - Press Windows Key
+     - Type: Task Scheduler
+     - Click "Create Task..."
+
+  2. General Tab:
+     Name: Network Speed Monitor
+     ✓ Check: "Run whether user is logged on or not"
+     ✓ Check: "Run with highest privileges"
+
+  3. Triggers Tab:
+     - Click "New..."
+     - Begin the task: On a schedule
+     - Settings: Daily
+     - Repeat task every: 15 minutes
+     - For a duration of: Indefinitely
+     - ✓ Check: Enabled
+
+  4. Actions Tab:
+     - Click "New..."
+     - Action: Start a program
+     - Program/script: C:\NetworkMonitor\run_speed_test.bat
+       (Adjust path if you used different location)
+
+  5. Conditions Tab:
+     ✓ Uncheck: "Start the task only if the computer is on AC power"
+     ✓ Check: "Wake the computer to run this task"
+
+  6. Settings Tab:
+     ✓ Check: "Allow task to be run on demand"
+     ✓ Check: "Run task as soon as possible after a scheduled start is missed"
+     ✓ If the task fails, restart every: 1 minute
+
+  7. Click OK and enter your Windows password
+
+  ✅ Done! The system will now run every 15 minutes automatically!
+
+
+🔍 STEP 6: VERIFY IT'S WORKING
+═══════════════════════════════════════════════════════════════════════
+
+1. Wait 15 minutes for first automated test
+
+2. Check Google Sheets:
+   https://docs.google.com/spreadsheets/d/1yqsTBCCga1JeQ3y9djyXbUqIYXk5jCVrSLUNbHcbfNM
+
+   You should see:
+   🟡 NEW entries in GOLD/YELLOW at the top
+   📅 Timestamp shows recent time
+   📊 All 3 routers tested
+
+3. Check local logs:
+   C:\NetworkMonitor\data\
+   - Look for new speed_test_*.json files
+
+
+📈 WHAT TO EXPECT (24/7 MONITORING)
+═══════════════════════════════════════════════════════════════════════
+
+Every 15 minutes:
+  1. System tests all 3 ISP lines
+  2. Measures: Download, Upload, Ping, Jitter, Packet Loss
+  3. Saves locally to: data/speed_test_TIMESTAMP.json
+  4. Exports to Google Sheets
+  5. NEW entries appear at TOP with GOLD highlighting
+
+Daily data collected:
+  • 96 tests per day (24 hours × 4 tests/hour)
+  • 288 data points per day (96 tests × 3 routers)
+  • Historical data grows downward in spreadsheet
+
+
+🎨 GOOGLE SHEETS FEATURES
+═══════════════════════════════════════════════════════════════════════
+
+Your spreadsheet is professionally formatted with:
+  🔵 Blue header (frozen at top)
+  🟡 NEW entries in GOLD/YELLOW (easy to spot)
+  🟢 GREEN for HEALTHY status
+  🟡 ORANGE for WARNING status
+  🔴 RED for CRITICAL status
+  📊 Zebra striping for easy reading
+  📈 Right-aligned numbers with proper formatting
+
+
+⚠️  TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════
+
+Problem: "Python is not recognized"
+Solution: Reinstall Python with "Add to PATH" checked
+
+Problem: "setup_windows.bat is not recognized" (PowerShell)
+Solution: Use .\ prefix → .\setup_windows.bat
+Or switch to CMD instead of PowerShell
+
+Problem: "pip is not installed" or "pip not found"
+Solution 1: Install pip:
+  curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+  python get-pip.py
+Solution 2: Try python -m pip instead:
+  python -m pip install -r requirements.txt
+Solution 3: Reinstall Python and check "Install pip"
+
+Problem: "Module not found" errors
+Solution: Run: pip install -r requirements.txt
+Or: python -m pip install -r requirements.txt
+
+Problem: Google Sheets export fails
+Solution: 
+  1. Check internet connection
+  2. Verify credentials in config.json
+  3. Run: python google_sheets_integration.py
+
+Problem: Tests not running automatically
+Solution:
+  1. Check Task Scheduler → Task is enabled
+  2. Verify path in Task Scheduler matches your folder
+  3. Right-click task → Run → Check for errors
+
+Problem: Wrong router IPs after transfer
+Solution:
+  1. Edit config.json
+  2. Update "ip" and "gateway" for each router
+  3. Match your actual router configuration
+
+
+🛑 STOPPING THE MONITOR
+═══════════════════════════════════════════════════════════════════════
+
+Method A (If running in window):
+  - Close the CMD window
+  - Or press Ctrl+C
+
+Method B (If running as Task):
+  1. Open Task Scheduler
+  2. Find: Network Speed Monitor
+  3. Right-click → Disable or Delete
+
+
+📞 QUICK REFERENCE
+═══════════════════════════════════════════════════════════════════════
+
+Manual Test:
+  python speed_test.py
+
+Start 24/7 Monitoring (foreground):
+  CMD:        run_windows_scheduler.bat
+  PowerShell: .\run_windows_scheduler.bat
+  Or just:    Double-click the .bat file
+
+View Google Sheets:
+  https://docs.google.com/spreadsheets/d/1yqsTBCCga1JeQ3y9djyXbUqIYXk5jCVrSLUNbHcbfNM
+
+Check Local Data:
+  C:\NetworkMonitor\data\
+
+Edit Router Configuration:
+  notepad config.json
+
+
+📝 IMPORTANT NOTES
+═══════════════════════════════════════════════════════════════════════
+
+1. Your Google credentials are in config.json - keep this file safe!
+
+2. The refresh token doesn't expire - no need to re-authenticate
+
+3. SFP WAN router is currently DISABLED in config (it shows Link Down)
+   - To enable: Edit config.json, change "enabled": true
+
+4. System automatically detects and skips offline routers
+
+5. All data is saved locally AND in Google Sheets (double backup)
+
+6. Internet required for Google Sheets export (local save always works)
+
+
+✅ YOU'RE ALL SET!
+═══════════════════════════════════════════════════════════════════════
+
+Your network monitoring system will now:
+  ⏰ Run every 15 minutes
+  📊 Monitor all 3 ISP lines
+  🟡 Highlight NEW tests in GOLD
+  📈 Build historical data
+  🚨 Catch network issues automatically
+
+View your professional dashboard:
+https://docs.google.com/spreadsheets/d/1yqsTBCCga1JeQ3y9djyXbUqIYXk5jCVrSLUNbHcbfNM
+
+═══════════════════════════════════════════════════════════════════════
+Need help? Check START_HERE_WINDOWS.md or GOOGLE_SHEETS_SETUP.md
+═══════════════════════════════════════════════════════════════════════
+

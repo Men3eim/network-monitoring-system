@@ -1,0 +1,178 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║     GOOGLE SHEETS - QUICK START (Easier than Zoho!)                  ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+✅ NO RATE LIMITS (you hit Zoho's limit!)
+✅ FAMILIAR INTERFACE (most people know Google Sheets)
+✅ EASIER SETUP (10 minutes vs 15+ for Zoho)
+✅ WORKS RIGHT NOW (no waiting!)
+
+
+🚀 5 SIMPLE STEPS
+═══════════════════════════════════════════════════════════════════════
+
+STEP 1: Create Spreadsheet (1 minute)
+───────────────────────────────────────────────────────────────────────
+1. Go to: https://docs.google.com/spreadsheets/
+2. Click "+ Blank"
+3. Name it: "Network Speed Tests"
+4. Copy Spreadsheet ID from URL:
+   https://docs.google.com/spreadsheets/d/1ABC123xyz789DEF/edit
+                                           ^^^^^^^^^^^^^^^^
+                                           Save this ID!
+
+
+STEP 2: Enable APIs (2 minutes)
+───────────────────────────────────────────────────────────────────────
+1. Go to: https://console.cloud.google.com/
+2. Create new project or select existing
+3. Enable these APIs:
+   • Google Sheets API
+   • Google Drive API
+   
+   (Search for each, click Enable)
+
+
+STEP 3: Create OAuth Credentials (3 minutes)
+───────────────────────────────────────────────────────────────────────
+1. Go to: https://console.cloud.google.com/apis/credentials
+2. Configure OAuth consent screen (if not done):
+   • External → Add your email as test user
+3. Create Credentials → OAuth client ID
+4. Type: Desktop app
+5. Download or copy Client ID & Secret
+
+
+STEP 4: Get Refresh Token (2 minutes) ✨ EASY!
+───────────────────────────────────────────────────────────────────────
+Run the helper script:
+
+cd "/Users/am5520012001gmail.com/internet test"
+python3 get_google_token.py
+
+The script will:
+  1. Show you a URL (opens in browser automatically!)
+  2. You log in with Google and authorize
+  3. You copy the code from the URL
+  4. Script gives you the refresh token!
+
+Done! ✅
+
+
+STEP 5: Update config.json (1 minute)
+───────────────────────────────────────────────────────────────────────
+Edit config.json, find "google_sheets" section:
+
+"google_sheets": {
+  "enabled": true,  ← Change to true
+  "client_id": "YOUR_ID.apps.googleusercontent.com",
+  "client_secret": "YOUR_SECRET",
+  "refresh_token": "YOUR_REFRESH_TOKEN",
+  "spreadsheet_id": "YOUR_SPREADSHEET_ID",
+  "worksheet_name": "Network Speed Tests"
+}
+
+Save it!
+
+
+✅ TEST IT
+═══════════════════════════════════════════════════════════════════════
+
+python3 google_sheets_integration.py
+
+You should see:
+  ✓ Refreshing Google access token...
+  ✓ Access token obtained
+  ✓ Connection successful
+  ✓ Google Sheets integration is working!
+
+
+🚀 USE IT
+═══════════════════════════════════════════════════════════════════════
+
+python3 speed_test.py
+
+Results automatically export to your Google Spreadsheet!
+
+View at: https://docs.google.com/spreadsheets/d/YOUR_ID
+
+
+📊 GOOGLE vs ZOHO - COMPARISON
+═══════════════════════════════════════════════════════════════════════
+
+Feature                 Google      Zoho
+────────────────────────────────────────────────────────
+Setup time              10 min      15 min
+Familiar interface      ✅          ❌
+Rate limiting           Generous    Strict (you hit it!)
+Free tier               60 req/min  Lower
+Documentation           Excellent   Good
+No waiting needed       ✅          ❌ (30 min wait)
+Most people use it      ✅          ❌
+Share with anyone       ✅          ✅
+
+
+💡 WHY GOOGLE IS BETTER FOR YOU
+═══════════════════════════════════════════════════════════════════════
+
+1. ✅ NO WAITING - You hit Zoho's rate limit, use Google now!
+2. ✅ FAMILIAR - Everyone knows Google Sheets
+3. ✅ EASIER - Better docs, more examples
+4. ✅ GENEROUS - Higher rate limits
+5. ✅ SHARING - Easy to share with team
+
+
+🎯 YOUR CONFIG
+═══════════════════════════════════════════════════════════════════════
+
+You can have BOTH configured!
+
+The system will:
+  1. Try Google first (if enabled)
+  2. Fall back to Zoho (if Google disabled)
+  3. Save locally always (backup)
+
+Current status:
+  • Google Sheets: ⏳ Not configured yet
+  • Zoho Sheets: ⏳ Waiting 30 min (rate limit)
+
+
+📋 WHAT YOU NEED
+═══════════════════════════════════════════════════════════════════════
+
+✏️ Collect these 4 things:
+
+1. Spreadsheet ID (from Google Sheets URL)
+2. Client ID (from Google Cloud Console)
+3. Client Secret (from Google Cloud Console)
+4. Refresh Token (from get_google_token.py)
+
+Then update config.json!
+
+
+🎉 SUMMARY
+═══════════════════════════════════════════════════════════════════════
+
+Google Sheets Setup:
+  ⏱️  Time: 10 minutes
+  💰 Cost: FREE
+  📚 Docs: Excellent
+  🚀 Ready: RIGHT NOW
+
+Zoho Sheets Setup:
+  ⏱️  Time: 15+ minutes
+  💰 Cost: FREE
+  📚 Docs: Good
+  ⏰ Ready: In 30 minutes (rate limit)
+
+👉 RECOMMENDATION: Use Google Sheets! It's easier and works now!
+
+
+═══════════════════════════════════════════════════════════════════════
+
+Detailed guide: GOOGLE_SHEETS_SETUP.md
+
+Ready to start? Run: python3 get_google_token.py
+
+═══════════════════════════════════════════════════════════════════════
+
